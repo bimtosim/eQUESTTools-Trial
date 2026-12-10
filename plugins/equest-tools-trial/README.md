@@ -21,12 +21,35 @@ also asks before reading files outside those folders.
 
 ### Wizard mode and detailed mode
 
-eQUEST records each project's mode in its `.pd2` (`InterfaceMode`: 0 = wizard, 1 = detailed).`nCheck a model with `Test-eQuestSetup.ps1 -Project "<model>.pd2"` (`ProjectMode`).
+eQUEST records each project's mode in its `.pd2` (`InterfaceMode`: 0 = wizard, 1 = detailed).
+Check a model with `Test-eQuestSetup.ps1 -Project "<model>.pd2"` (`ProjectMode`).
 
 - **Reading results** (`.SIM` reports, summaries, space loads) works the same in either mode.
 - **Edits to the `.inp`** of a wizard-mode project are not safe: the wizard data in the `.pd2` is the
   master, and if the project is opened in eQUEST and the wizard rebuilds the model, the edits are lost.
   Switch the copy to detailed mode (Detailed Data Edit) in eQUEST before Claude edits it.
+
+### What eQUEST Tools does not do
+
+Its limits, so you know what to expect before you start:
+
+- **Other programs and platforms.** Windows only, tested with eQUEST 3.65 (build 7175, DOE-2.3). It
+  doesn't work with EnergyPlus, OpenStudio, IES VE, TRACE or other programs, or on Mac or Linux. It
+  runs inside Claude Code; it is not a standalone program.
+- **New models and geometry.** It works on existing eQUEST projects. It doesn't draw buildings or
+  create a model from scratch: build the model in eQUEST first.
+- **The eQUEST screens.** It reads and edits copies of the project files (`.inp`, `.pd2`) rather than
+  clicking through eQUEST. Open the model in eQUEST to review changes visually.
+- **Wizard-mode or open models.** Edits need a detailed-mode copy (see *Wizard mode and detailed mode*)
+  that is closed in eQUEST.
+- **HVAC design.** There is no tested script to create or swap HVAC systems. Claude can still edit
+  HVAC inputs in the `.inp` like any other keyword; review those edits in eQUEST.
+- **Output other than the `.SIM` file.** Results come from the `.SIM` reports, including any hourly
+  reports the model asks eQUEST to print. eQUEST's graphical reports are not read or produced.
+- **Outside data.** It doesn't download weather files or utility bills: you supply them. A copy can be
+  switched to any weather file in eQUEST's `Weather` folder.
+- **Compliance forms and sign-off.** It doesn't produce code-compliance, LEED or permit forms, or
+  certify anything. You remain responsible for checking every input and result.
 
 ### Export simulation summaries to a spreadsheet
 

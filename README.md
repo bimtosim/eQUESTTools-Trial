@@ -5,6 +5,9 @@ command line): energy by end use and meter, monthly use and peaks, run summaries
 exported to Excel, space lighting and equipment loads, and any SIM report as clean text.
 Nothing in it contacts the network.
 
+Free for your own use (see `plugins/equest-tools-trial/LICENSE.txt`). To share it, send people the link to this repository
+rather than a copy of the files.
+
 ## Get the full version
 
 - **Batch simulation** - Claude runs eQUEST for you, no clicking: parametric variants of a model, each saved as a normal eQUEST project, with errors read back from the logs.

@@ -68,7 +68,11 @@ carry on with what the trial can do (for example, Guideline 14 metrics from PS-F
   folder the user agrees to. Never modify the user's original project unless they explicitly approve
   it, and then make a backup first. Scripts that edit an `.inp` make a timestamped backup; run
   `-WhatIf` first where offered.
-- **Check the mode before editing a model.** Run `Test-eQuestSetup.ps1 -Project "<model>.pd2"`. If`n  `ProjectMode` is `Wizard`, tell the user before editing: batch runs use the `.inp` as it is, but if the`n  project is opened in eQUEST and the wizard rebuilds the model, edits to the `.inp` are lost. Suggest`n  switching the copy to detailed mode (Detailed Data Edit) in eQUEST first. Reading results works in`n  either mode.
+- **Check the mode before editing a model.** Run `Test-eQuestSetup.ps1 -Project "<model>.pd2"`. If
+  `ProjectMode` is `Wizard`, tell the user before editing: batch runs use the `.inp` as it is, but if the
+  project is opened in eQUEST and the wizard rebuilds the model, edits to the `.inp` are lost. Suggest
+  switching the copy to detailed mode (Detailed Data Edit) in eQUEST first. Reading results works in
+  either mode.
 - Ask before deleting anything, and delete to the Recycle Bin, not permanently.
 - Search only folders the user names (or eQUEST's projects folders); don't scan whole drives.
 - Report results honestly: never state a calibration passes unless the computed metrics pass.

@@ -2,9 +2,15 @@ eQUEST Tools - free trial
 
 Copyright (c) bimtosim. All rights reserved.
 
-You may install and use this trial free of charge for your own energy modelling work. You may not
-sell it or pass it off as your own. The full version (batch simulation, calibration runs, COMNET
-schedules, ASHRAE 90.1 envelope libraries, zone renaming) is licensed separately: https://energy-models.com/content/equest-ai-toolkit-claude-plugin
+You may install and use this trial free of charge for your own energy modelling work. Get it only
+from the official repository: https://github.com/bimtosim/eQUESTTools-Trial
+
+You may not share or redistribute copies of it outside GitHub (for example by email, file sharing
+or posting it on another site), sell it, or pass it off as your own. To share it, send people the
+link above. bimtosim may change or withdraw this licence at any time.
+
+The full version (batch simulation, calibration runs, COMNET schedules, ASHRAE 90.1 envelope
+libraries, zone renaming) is licensed separately: https://energy-models.com/content/equest-ai-toolkit-claude-plugin
 
 The tools never contact the network. Your models, results and file paths stay on your computer.
 
