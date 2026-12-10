@@ -1,7 +1,7 @@
 {
     "name":  "equest-tools-trial",
     "displayName":  "eQUEST Tools Trial",
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "description":  "Free trial of eQUEST Tools: read eQUEST / DOE-2.3 .SIM results, export run summaries and space loads to spreadsheets, and pull any SIM report as text. Windows only. The full version adds batch simulation, calibration to utility bills, ASHRAE 90.1 and Appendix G envelope libraries, COMNET schedules and zone renaming: https://energy-models.com/content/equest-ai-toolkit-claude-plugin",
     "author":  {
                    "name":  "bimtosim"

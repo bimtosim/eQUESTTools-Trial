@@ -1,4 +1,4 @@
-# eQUEST Tools - free trial (1.0.0)
+# eQUEST Tools - free trial (1.0.1)
 
 Reads eQUEST / DOE-2.3 results in Claude Code (the Claude desktop app's Code tab, or the `claude`
 command line): energy by end use and meter, monthly use and peaks, run summaries and comparisons
