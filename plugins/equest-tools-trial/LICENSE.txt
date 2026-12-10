@@ -1,0 +1,14 @@
+eQUEST Tools - free trial
+
+Copyright (c) bimtosim. All rights reserved.
+
+You may install and use this trial free of charge for your own energy modelling work. You may not
+sell it or pass it off as your own. The full version (batch simulation, calibration runs, COMNET
+schedules, ASHRAE 90.1 envelope libraries, zone renaming) is licensed separately: https://energy-models.com/content/equest-ai-toolkit-claude-plugin
+
+The tools never contact the network. Your models, results and file paths stay on your computer.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+FITNESS FOR A PARTICULAR PURPOSE. Check every result before relying on it.
+
+eQUEST and DOE-2 are products of their respective owners; this toolkit is independent of them.

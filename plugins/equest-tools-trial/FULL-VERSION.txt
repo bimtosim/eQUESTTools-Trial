@@ -1,0 +1,1 @@
+Trial edition. The full version adds batch simulation, calibration to utility bills, ASHRAE 90.1 and Appendix G envelope libraries, COMNET schedules and zone renaming - https://energy-models.com/content/equest-ai-toolkit-claude-plugin
