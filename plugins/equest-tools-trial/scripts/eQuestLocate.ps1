@@ -16,6 +16,34 @@
 
 $script:eQuestTestedBuilds = @(7175)
 
+# Wizard or detailed mode of a project, from InterfaceMode in its .pd2 (0 = wizard, 1 = detailed).
+# Path: the .pd2, the .inp, or the project path without extension (as in a batch directive).
+# In wizard mode the wizard data in the .pd2 is the master: batch runs (regenerate = 0) use the .inp
+# as it is, but working in the wizard in eQUEST rebuilds the .inp and loses edits made to it.
+function Get-eQuestProjectMode([string]$Path) {
+  $stem = $Path -replace '\.(inp|pd2)$', ''
+  $pd2 = "$stem.pd2"
+  $mode = 'Unknown'; $wizType = $null; $note = $null
+  if (-not (Test-Path -LiteralPath $pd2)) {
+    $note = "No .pd2 next to the model ($pd2): wizard or detailed mode can't be checked."
+  } else {
+    $t = [IO.File]::ReadAllText($pd2)
+    $m = [regex]::Match($t, '(?m)^\s*InterfaceMode\s*=\s*(\d+)')
+    $w = [regex]::Match($t, '(?m)^\s*WizardType\s*=\s*"([^"]*)"')
+    if ($w.Success) { $wizType = $w.Groups[1].Value }
+    if (-not $m.Success) { $note = "InterfaceMode not found in $pd2." }
+    elseif ($m.Groups[1].Value -eq '0') {
+      $mode = 'Wizard'
+      $note = "$(Split-Path $pd2 -Leaf) is in wizard mode$(if ($wizType) { " ($wizType)" }). Batch runs use its .inp as it is, " +
+              'but if it is opened in eQUEST and the wizard rebuilds the model, edits made to the .inp are lost. ' +
+              'Switch the copy to detailed mode (Detailed Data Edit) in eQUEST before editing its .inp.'
+    }
+    elseif ($m.Groups[1].Value -eq '1') { $mode = 'Detailed' }
+    else { $note = "Unrecognised InterfaceMode $($m.Groups[1].Value) in $pd2." }
+  }
+  [pscustomobject]@{ Pd2 = $pd2; Mode = $mode; WizardType = $wizType; Note = $note }
+}
+
 function Get-eQuestConfigPath {
   $base = if ($env:APPDATA) { $env:APPDATA } else { Join-Path $HOME 'AppData\Roaming' }
   Join-Path $base 'eQUESTTools\config.json'

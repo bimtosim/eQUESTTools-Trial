@@ -3,6 +3,31 @@
 Windows only. Run `Test-eQuestSetup.ps1` first. Included: `Test-eQuestSetup.ps1`, `Get-DoeSimResults.ps1`,
 `Export-SimSummary.ps1`, `Export-SpaceLoads.ps1` and `Get-SimReport.ps1` (needs Python 3.9+).
 
+### Which folder to open in Claude Code
+
+Claude Code reads files in the folder a session starts in, and in folders added to the session,
+without asking; edits and commands there follow your permission mode (in the default mode, Claude
+asks before each one). A model anywhere else still works: the scripts take full paths, and Claude
+also asks before reading files outside those folders.
+
+- Start the session in the eQUEST project folder, or in the folder that holds all your projects (one
+  folder then covers every model in it). From the command line, run `claude` in that folder.
+- To add another folder to a running session, type `/add-dir "C:\eQ\Office Building"`, or start with
+  `claude --add-dir "<folder>"`.
+- Close the model in eQUEST before Claude edits its `.inp`: eQUEST overwrites the file the next time
+  it saves. Folder access doesn't change this.
+- Whatever the folder, Claude works on a copy of the model, backs up before any in-place edit and asks
+  before deleting anything.
+
+### Wizard mode and detailed mode
+
+eQUEST records each project's mode in its `.pd2` (`InterfaceMode`: 0 = wizard, 1 = detailed).`nCheck a model with `Test-eQuestSetup.ps1 -Project "<model>.pd2"` (`ProjectMode`).
+
+- **Reading results** (`.SIM` reports, summaries, space loads) works the same in either mode.
+- **Edits to the `.inp`** of a wizard-mode project are not safe: the wizard data in the `.pd2` is the
+  master, and if the project is opened in eQUEST and the wizard rebuilds the model, the edits are lost.
+  Switch the copy to detailed mode (Detailed Data Edit) in eQUEST before Claude edits it.
+
 ### Export simulation summaries to a spreadsheet
 
 ```powershell

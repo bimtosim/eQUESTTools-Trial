@@ -14,14 +14,19 @@
   Use this python.exe for Get-SimReport.ps1. With -Save, remember it.
 .PARAMETER Save
   Write -EQuestExe / -Python to %APPDATA%\eQUESTTools\config.json.
+.PARAMETER Project
+  A model (.pd2, .inp, or the path without extension): adds ProjectMode (Wizard / Detailed / Unknown,
+  from InterfaceMode in the .pd2) and, for wizard mode, a note on what that means for .inp edits.
 
 .EXAMPLE
   .\Test-eQuestSetup.ps1
 .EXAMPLE
+  .\Test-eQuestSetup.ps1 -Project "C:\eQ\Office Copy\Office Copy.pd2"
+.EXAMPLE
   .\Test-eQuestSetup.ps1 -EQuestExe "D:\Apps\eQUEST 3-65-7175\eQUEST.exe" -Save
 #>
 [CmdletBinding()]
-param([string]$EQuestExe, [string]$Python, [switch]$Save)
+param([string]$EQuestExe, [string]$Python, [switch]$Save, [string]$Project)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'eQuestLocate.ps1')
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).ProviderPath
@@ -90,6 +95,10 @@ $upFile = Join-Path $root 'FULL-VERSION.txt'
 if ($edition -ne 'Full' -and (Test-Path -LiteralPath $upFile)) { $notes.Add((Get-Content -LiteralPath $upFile -Raw).Trim()) }
 foreach ($k in @($data.Keys)) { if ($edition -eq 'Full' -and -not $data[$k]) { $problems.Add("Bundled file missing: $k - reinstall the plugin.") } }
 
+if ($Project) {
+  $pm = Get-eQuestProjectMode $Project
+  if ($pm.Note) { $notes.Add($pm.Note) }
+}
 $result = [pscustomobject][ordered]@{
   Ready            = ($problems.Count -eq 0)
   Edition          = $edition
@@ -105,5 +114,9 @@ $result = [pscustomobject][ordered]@{
   PluginFolder     = $root
   Problems         = $problems.ToArray()
   Notes            = $notes.ToArray()
+}
+if ($Project) {
+  $result | Add-Member -NotePropertyName ProjectMode -NotePropertyValue $pm.Mode
+  $result | Add-Member -NotePropertyName ProjectPd2 -NotePropertyValue $pm.Pd2
 }
 $result

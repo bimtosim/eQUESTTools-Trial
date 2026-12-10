@@ -31,11 +31,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "${CLAUDE_PLUGIN_ROOT}/scrip
 and run `Test-eQuestSetup.ps1 -EQuestExe "<path>" -Save`. If `Problems` is not empty, tell the user
 before continuing.
 
+**Folders:** if the user's model is outside this session's folders, say once that they can add its
+folder (`/add-dir "<folder>"`) or start the session there, so each step doesn't need their approval;
+then carry on with full paths either way.
+
 ## Scripts
 
 | Script | Use | Writes |
 |---|---|---|
-| `Test-eQuestSetup.ps1 [-EQuestExe <exe>] [-Python <exe>] [-Save]` | Setup check: eQUEST path, version/build, projects folders, Python, edition, licensee. | Only with `-Save` (`%APPDATA%\eQUESTTools\config.json`) |
+| `Test-eQuestSetup.ps1 [-EQuestExe <exe>] [-Python <exe>] [-Save] [-Project <model.pd2>]` | Setup check: eQUEST path, version/build, projects folders, Python, edition, licensee; with `-Project`, `ProjectMode` (Wizard / Detailed). | Only with `-Save` (`%APPDATA%\eQUESTTools\config.json`) |
 | `Get-DoeSimResults.ps1 -SimPath <sim> [-AsJson] [-OutDir <dir>]` | BEPS, BEPU, PS-E, PS-F (monthly per meter = what is compared to bills). Checks end uses add up to totals. | Only with `-OutDir` |
 | `Export-SimSummary.ps1 -SimPath <sim>[,<sim>...] [-RunName A,B] [-OutDir <dir>] [-Name <base>] [-Xlsx]` | Spreadsheet tables: Summary (fuel totals, peak kW, EUI, area, unmet hours per run), EndUses, Monthly per meter (for bills), Compare (runs side by side, difference and % vs the first run). Accepts `Get-ChildItem *.SIM` from the pipeline. | CSVs (+ `.xlsx`), default next to the first SIM |
 | `Export-SpaceLoads.ps1 -InpPath <inp> [-IncludeUnconditioned] [-OutCsv <csv>] [-PassThru]` | CSV of spaces: zone, floor, activity, area, multiplier, LPD and misc W/ft2 and kW. Matches LV-B. | CSV only |
@@ -64,6 +68,7 @@ carry on with what the trial can do (for example, Guideline 14 metrics from PS-F
   folder the user agrees to. Never modify the user's original project unless they explicitly approve
   it, and then make a backup first. Scripts that edit an `.inp` make a timestamped backup; run
   `-WhatIf` first where offered.
+- **Check the mode before editing a model.** Run `Test-eQuestSetup.ps1 -Project "<model>.pd2"`. If`n  `ProjectMode` is `Wizard`, tell the user before editing: batch runs use the `.inp` as it is, but if the`n  project is opened in eQUEST and the wizard rebuilds the model, edits to the `.inp` are lost. Suggest`n  switching the copy to detailed mode (Detailed Data Edit) in eQUEST first. Reading results works in`n  either mode.
 - Ask before deleting anything, and delete to the Recycle Bin, not permanently.
 - Search only folders the user names (or eQUEST's projects folders); don't scan whole drives.
 - Report results honestly: never state a calibration passes unless the computed metrics pass.
