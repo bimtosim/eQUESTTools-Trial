@@ -24,6 +24,9 @@ also asks before reading files outside those folders.
 eQUEST records each project's mode in its `.pd2` (`InterfaceMode`: 0 = wizard, 1 = detailed).
 Check a model with `Test-eQuestSetup.ps1 -Project "<model>.pd2"` (`ProjectMode`).
 
+- **Edits keep the current mode.** Claude edits only the `.inp`, never the mode in the `.pd2`, so a
+  detailed-mode model stays in detailed mode. Claude re-checks the mode from the `.pd2` before each
+  edit (you may have switched it in eQUEST in between) and reports it afterwards.
 - **Reading results** (`.SIM` reports, summaries, space loads) works the same in either mode.
 - **Edits to the `.inp`** of a wizard-mode project are not safe: the wizard data in the `.pd2` is the
   master, and if the project is opened in eQUEST and the wizard rebuilds the model, the edits are lost.

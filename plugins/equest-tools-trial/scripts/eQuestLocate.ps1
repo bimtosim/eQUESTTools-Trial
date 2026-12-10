@@ -44,6 +44,16 @@ function Get-eQuestProjectMode([string]$Path) {
   [pscustomobject]@{ Pd2 = $pd2; Mode = $mode; WizardType = $wizType; Note = $note }
 }
 
+# After an .inp edit: re-read the mode from the .pd2 and say whether it is the same as before.
+# The scripts only write the .inp, so the mode stays as it was; this reports it from the file.
+function Get-eQuestModeAfterEdit($Before, [string]$Path) {
+  $after = Get-eQuestProjectMode $Path
+  if ($after.Mode -ne $Before.Mode) {
+    Write-Warning "Project mode changed from $($Before.Mode) to $($after.Mode) during the edit ($($after.Pd2)); check whether eQUEST has the project open."
+    "$($after.Mode) (was $($Before.Mode))"
+  } else { "$($after.Mode) (unchanged; only the .inp was edited)" }
+}
+
 function Get-eQuestConfigPath {
   $base = if ($env:APPDATA) { $env:APPDATA } else { Join-Path $HOME 'AppData\Roaming' }
   Join-Path $base 'eQUESTTools\config.json'
